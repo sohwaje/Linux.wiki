@@ -1,0 +1,25 @@
+1. hello world를 출력하는 hello.py 스크립트를 작성한다.
+]# cat hello.py
+print("Hello World")
+
+2. strace로 이 프로그램이 어떤 시스템 콜을 호출하는지 확인한다. -o 옵션을 사용해 strace의 출력을 별도의 파일에 저장한다.
+]# strace -o hello.log python hello.py
+Hello World
+
+3. hello.log를 확인한다.
+]# cat hello.log
+execve("/bin/python", ["python", "hello.py"], [/* 19 vars */]) = 0
+brk(NULL)                               = 0x63f000
+mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fa03af75000
+....생략....
+mmap(NULL, 4096, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7fa03af74000
+write(1, "Hello World\n", 12)           = 12
+rt_sigaction(SIGINT, {SIG_DFL, [], SA_RESTORER, 0x7fa03a77c5d0}, {0x7fa03aa9f680, [], SA_RESTORER, 0x7fa03a77c5d0}, 8) = 0
+brk(NULL)                               = 0x710000
+brk(NULL)                               = 0x710000
+brk(0x70c000)                           = 0x70c000
+brk(NULL)                               = 0x70c000
+exit_group(0)                           = ?
++++ exited with 0 +++
+
+4. write() 시스템 콜을 통해 스크립트의 내용을 출력하고 있다.
