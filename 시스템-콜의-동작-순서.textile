@@ -1,8 +1,8 @@
-1. hello world를 출력하는 hello.py 스크립트를 작성한다.
+1. 화면에 "hello world"라는 글자를 출력하는 파이썬 스크립트 hello.py를 만든다.
 ]# cat hello.py
 print("Hello World")
 
-2. strace로 이 프로그램이 어떤 시스템 콜을 호출하는지 확인한다. -o 옵션을 사용해 strace의 출력을 별도의 파일에 저장한다.
+2. 이 프로그램이 어떤 시스템 콜을 호출하는지 strace 명령어를 통해 확인한다. -o 옵션을 사용하면 strace의 출력 결과를 지정한 파일에 저장할 수 있다.
 ]# strace -o hello.log python hello.py
 Hello World
 
@@ -22,7 +22,7 @@ brk(NULL)                               = 0x70c000
 exit_group(0)                           = ?
 +++ exited with 0 +++
 
-4. write() 시스템 콜을 통해 스크립트의 내용을 출력하고 있다.
+4. write() 시스템 콜이 호출되면서 스크립트의 내용이 출력되는 것을 확인할 수 있다.
 
-5. strace -T 옵션을 주면 시스템 콜 처리에 걸린 시간을 마이크로초 단위로 정밀하게 측정할 수 있다.
+5. 시스템 콜 처리에 걸린 시간을 보다 정밀하게 측정하려면 strace -T 옵션을 사용한다.
 write(1, "Hello World\n", 12)           = 12 <0.000033> -> 33마이크로초가 걸렸다.
